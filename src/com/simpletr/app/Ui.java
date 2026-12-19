@@ -23,6 +23,8 @@ final class Ui {
 
     static final Typeface FONT = Typeface.SANS_SERIF;
     static final Typeface MONO = Typeface.MONOSPACE;
+    /** وزن متوسط ناعم بدل الغامق الثقيل — يعطي مظهراً أنظف وأحدث. */
+    static final Typeface FONT_MED = Typeface.create("sans-serif-medium", Typeface.NORMAL);
 
     // لوحة ألوان كحلية ليلية (Dark Navy Night) بلمسة أزرق-بنفسجي هادئ
     // ملاحظة: أسماء GREEN/GREEN_DARK/... بقيت كما هي للتوافق، لكنها الآن اللون المميّز الأزرق.
@@ -44,8 +46,9 @@ final class Ui {
 
     // أنصاف أقطار موحّدة (أكبر = مظهر أحدث وأنعم)
     static final int R_SM = 12;
-    static final int R_MD = 16;
-    static final int R_LG = 22;
+    static final int R_PILL = 40;
+    static final int R_MD = 18;
+    static final int R_LG = 24;
 
     // مساحات موحّدة
     static final int SPACE_XS = 6;
@@ -82,7 +85,7 @@ final class Ui {
         t.setText(s);
         t.setTextSize(sp);
         t.setTextColor(color);
-        t.setTypeface(FONT, bold ? Typeface.BOLD : Typeface.NORMAL);
+        t.setTypeface(bold ? FONT_MED : FONT);
         return t;
     }
 
@@ -92,7 +95,8 @@ final class Ui {
         b.setAllCaps(false);
         b.setTextColor(fg);
         b.setTextSize(13.5f);
-        b.setTypeface(FONT, Typeface.BOLD);
+        b.setTypeface(FONT_MED);
+        b.setLetterSpacing(0f);
         b.setGravity(Gravity.CENTER);
         b.setStateListAnimator(null);
         b.setMinWidth(0);
@@ -127,7 +131,7 @@ final class Ui {
         b.setAllCaps(false);
         b.setTextColor(ON_GREEN);
         b.setTextSize(26f);
-        b.setTypeface(FONT, Typeface.BOLD);
+        b.setTypeface(FONT_MED);
         b.setGravity(Gravity.CENTER);
         b.setStateListAnimator(null);
         b.setIncludeFontPadding(false);
@@ -139,6 +143,33 @@ final class Ui {
         b.setBackground(new RippleDrawable(ColorStateList.valueOf(0x44050A1E), rect(c, GREEN, 28), null));
         elevate(c, b, 6);
         return b;
+    }
+
+    /** حقل إدخال أنيق: خلفية كحلية مستديرة بدل الخط السفلي الافتراضي لأندرويد. */
+    static void field(Context c, android.widget.EditText e) {
+        e.setTextColor(TEXT);
+        e.setHintTextColor(MUTED);
+        e.setTypeface(FONT);
+        e.setBackground(cardBox(c, BG, CARD_BORDER, R_SM));
+        e.setPadding(dp(c, 14), dp(c, 10), dp(c, 14), dp(c, 10));
+    }
+
+    /** إشعار قصير بتصميم التطبيق (كبسولة كحلية) بدل التوست الافتراضي الرمادي. */
+    static void toast(Context c, String msg) {
+        try {
+            TextView t = text(c, msg, 13.5f, TEXT, false);
+            t.setGravity(Gravity.CENTER);
+            t.setPadding(dp(c, 18), dp(c, 11), dp(c, 18), dp(c, 11));
+            t.setBackground(cardBox(c, CARD, GREEN_DARK, R_PILL));
+            t.setMaxWidth(dp(c, 320));
+            android.widget.Toast tt = new android.widget.Toast(c.getApplicationContext());
+            tt.setView(t);
+            tt.setGravity(Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL, 0, dp(c, 96));
+            tt.setDuration(msg.length() > 40 ? android.widget.Toast.LENGTH_LONG : android.widget.Toast.LENGTH_SHORT);
+            tt.show();
+        } catch (Throwable e) {
+            android.widget.Toast.makeText(c, msg, android.widget.Toast.LENGTH_SHORT).show();
+        }
     }
 
     /** يلوّن نافذة حوار النظام بالطابع الكحلي: خلفية مستديرة وأزرار بلون التمييز. */

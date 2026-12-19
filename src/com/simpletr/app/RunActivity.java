@@ -23,7 +23,6 @@ import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
-import android.widget.Toast;
 import java.io.File;
 import java.util.List;
 
@@ -131,7 +130,7 @@ public class RunActivity extends Activity implements Handler.Callback, View.OnCl
     private void switchToSetup() {
         mode = "setup";
         title.setText(L10n.t("header_setup_env"));
-        title.setTypeface(Ui.FONT, Typeface.BOLD);
+        title.setTypeface(Ui.FONT_MED);
         showTerminalControls(false);
         chipsScroll.setVisibility(View.GONE);
         applyLogStyle();
@@ -187,7 +186,7 @@ public class RunActivity extends Activity implements Handler.Callback, View.OnCl
         String headerName = "update".equals(mode) ? L10n.t("header_update_env")
                 : ("setup".equals(mode) ? L10n.t("header_setup_env") : titleFor(session));
         title = Ui.text(this, headerName, 14.5f, Ui.TEXT, true);
-        title.setTypeface(scriptMode ? Ui.MONO : Ui.FONT, Typeface.BOLD);
+        title.setTypeface(scriptMode ? Ui.MONO : Ui.FONT_MED, scriptMode ? Typeface.BOLD : Typeface.NORMAL);
         title.setSingleLine(true);
         title.setEllipsize(android.text.TextUtils.TruncateAt.MIDDLE);
         title.setTextDirection(View.TEXT_DIRECTION_LTR);
@@ -286,8 +285,8 @@ public class RunActivity extends Activity implements Handler.Callback, View.OnCl
                 | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
         input.setImeOptions(EditorInfo.IME_ACTION_SEND | EditorInfo.IME_FLAG_NO_EXTRACT_UI
                 | EditorInfo.IME_FLAG_NO_FULLSCREEN);
-        input.setBackground(Ui.cardBox(this, Ui.BG, Ui.CARD_BORDER, Ui.R_MD));
-        input.setPadding(Ui.dp(this, 14), 0, Ui.dp(this, 14), 0);
+        input.setBackground(Ui.cardBox(this, Ui.BG, Ui.CARD_BORDER, Ui.R_PILL));
+        input.setPadding(Ui.dp(this, 18), 0, Ui.dp(this, 18), 0);
         input.setMinHeight(Ui.dp(this, 48));
         input.setOnEditorActionListener((v, actionId, ev) -> {
             if (actionId == EditorInfo.IME_ACTION_SEND || actionId == EditorInfo.IME_ACTION_DONE
@@ -307,7 +306,7 @@ public class RunActivity extends Activity implements Handler.Callback, View.OnCl
         });
         inRow.addView(input, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
-        sendBtn = Ui.button(this, L10n.t("send"), Ui.GREEN, Ui.ON_GREEN, Ui.R_MD);
+        sendBtn = Ui.button(this, L10n.t("send"), Ui.GREEN, Ui.ON_GREEN, Ui.R_PILL);
         sendBtn.setTag("send");
         sendBtn.setOnClickListener(this);
         sendBtn.setFocusable(false);
@@ -690,7 +689,7 @@ public class RunActivity extends Activity implements Handler.Callback, View.OnCl
 
     private void leave() {
         if (isScript() && session.isRunning()) {
-            Toast.makeText(this, L10n.t("toast_keeps_running"), Toast.LENGTH_SHORT).show();
+            Ui.toast(this, L10n.t("toast_keeps_running"));
         }
         finish();
     }
@@ -743,7 +742,7 @@ public class RunActivity extends Activity implements Handler.Callback, View.OnCl
             String text = out.getText().toString();
             ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
             cm.setPrimaryClip(ClipData.newPlainText("output", text));
-            Toast.makeText(this, L10n.t("toast_copied"), Toast.LENGTH_SHORT).show();
+            Ui.toast(this, L10n.t("toast_copied"));
         }
     }
 

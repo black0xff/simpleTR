@@ -42,10 +42,10 @@ final class L10n {
         put("ready", "جاهزة", "Ready");
         put("not_setup", "غير مجهزة", "Not set up");
         put("stopped_msg", "تم الإيقاف", "Stopped");
-        put("setup_failed_msg", "تعذر التجهيز", "Setup failed");
-        put("update_failed_msg", "تعذر التحديث", "Update failed");
-        put("start_setup", "بدء التجهيز", "Start Setup");
-        put("start_update", "بدء التحديث", "Starting update");
+        put("setup_failed_msg", "تعذّر التجهيز", "Setup failed");
+        put("update_failed_msg", "تعذّر التحديث", "Update failed");
+        put("start_setup", "ابدأ التجهيز", "Start Setup");
+        put("start_update", "ابدأ التحديث", "Start Update");
         put("cancel", "إلغاء", "Cancel");
         put("continue_btn", "متابعة", "Continue");
         put("later", "لاحقاً", "Later");
@@ -69,58 +69,58 @@ final class L10n {
         put("btn_update_env", "تحديث", "Update");
         put("badge_setup_short", "تجهيز", "Setting up");
         put("env_status_label", "حالة البيئة", "Environment status");
-        put("perm_banner_text", "يلزم إذن الوصول للملفات لفتح ملفات الجهاز",
+        put("perm_banner_text", "نحتاج إذن الوصول إلى الملفات لفتح ملفات جهازك",
                 "File access permission is needed to open device files");
         put("perm_dialog_title", "إذن الوصول إلى الملفات", "File Access Permission");
-        put("perm_dialog_msg", "يحتاج التطبيق إلى إذن الوصول للملفات للوصول إلى ملفات التخزين الداخلي.",
+        put("perm_dialog_msg", "يحتاج التطبيق إلى إذن الوصول إلى الملفات حتى يتمكن من فتح ملفات الذاكرة الداخلية.",
                 "The app needs file access permission to reach internal storage files.");
         put("status_setting_up", "جارٍ التجهيز", "Setting up…");
         put("status_updating", "جارٍ التحديث", "Updating…");
         put("status_env_ready", "البيئة جاهزة", "Environment ready");
-        put("badge_failed_short", "تعذر", "Failed");
-        put("status_failed_short", "تعذر الإكمال", "Could not complete");
+        put("badge_failed_short", "تعذّر", "Failed");
+        put("status_failed_short", "لم يكتمل", "Could not complete");
         put("status_need_setup", "يلزم تجهيز البيئة", "Setup is required");
-        put("toast_need_setup_first", "يجب إتمام تجهيز البيئة أولاً", "You must finish setting up the environment first");
-        put("toast_open_settings_perm", "افتح إعدادات التطبيق ← الأذونات ← الملفات",
+        put("toast_need_setup_first", "أكمل تجهيز البيئة أولاً", "You must finish setting up the environment first");
+        put("toast_open_settings_perm", "افتح إعدادات التطبيق ثم الأذونات ثم الملفات",
                 "Open App Settings → Permissions → Files");
-        put("clean_dialog_title", "تنظيف وإعادة ضبط", "Clean & Reset");
-        put("clean_opt_env", "حذف ملفات البيئة فقط (إبقاء الملفات والكاش)",
+        put("clean_dialog_title", "التنظيف وإعادة الضبط", "Clean & Reset");
+        put("clean_opt_env", "حذف ملفات البيئة فقط (تبقى السكربتات والكاش)",
                 "Delete environment files only (keep scripts and cache)");
-        put("clean_opt_all", "تنظيف كل شيء (البيئة والملفات، يبقى الكاش)",
+        put("clean_opt_all", "حذف كل شيء: البيئة والسكربتات (يبقى الكاش)",
                 "Clean everything (environment and scripts, cache stays)");
-        put("clean_opt_cache", "مسح كاش التحميل فقط", "Clear download cache only");
-        put("add_file_dialog_title", "إضافة ملف", "Add File");
+        put("clean_opt_cache", "مسح كاش التنزيل فقط", "Clear download cache only");
+        put("add_file_dialog_title", "إضافة سكربت", "Add Script");
         put("add_opt_import", "استيراد من الجهاز", "Import from device");
-        put("add_opt_write", "كتابة ملف جديد", "Write a new file");
+        put("add_opt_write", "كتابة سكربت جديد", "Write a new script");
         put("add_opt_download", "تنزيل من رابط", "Download from a link");
         put("toast_unsupported_type", "نوع الملف غير مدعوم", "Unsupported file type");
-        put("delete_dialog_title", "حذف الملف", "Delete File");
+        put("delete_dialog_title", "حذف السكربت", "Delete Script");
         put("delete_confirm_prefix", "هل تريد حذف ", "Delete ");
         put("toast_file_empty", "الملف فارغ", "File is empty");
-        put("toast_enter_url", "الرجاء إدخال رابط", "Please enter a link");
+        put("toast_enter_url", "أدخل الرابط أولاً", "Please enter a link");
         put("toast_url_scheme", "الرابط يجب أن يبدأ بـ http:// أو https://", "The link must start with http:// or https://");
-        put("toast_cleaning", "جارٍ التنظيف...", "Cleaning…");
+        put("toast_cleaning", "جارٍ التنظيف…", "Cleaning…");
         put("toast_cache_cleared", "تم مسح كاش التحميل", "Download cache cleared");
         put("hint_filename", "اسم الملف", "File name");
-        put("hint_content", "اكتب المحتوى هنا...", "Type content here…");
-        put("new_file_dialog_title", "ملف جديد", "New File");
-        put("hint_script_url", "رابط السكربت (https://...)", "Script link (https://...)");
+        put("hint_content", "اكتب الكود هنا…", "Type your code here…");
+        put("new_file_dialog_title", "سكربت جديد", "New Script");
+        put("hint_script_url", "رابط السكربت (https://…)", "Script link (https://...)");
         put("hint_filename_optional", "اسم الملف (اختياري)", "File name (optional)");
-        put("hint_note_filename_from_url", "إن تُرك اسم الملف فارغاً سيُستنتج من نهاية الرابط.",
+        put("hint_note_filename_from_url", "إن تركت اسم الملف فارغاً فسيُؤخذ من نهاية الرابط.",
                 "If left empty, the file name will be taken from the end of the link.");
         put("download_dialog_title", "تنزيل من رابط", "Download from a link");
-        put("toast_downloading", "جارٍ التنزيل...", "Downloading…");
-        put("err_download_failed_prefix", "فشل التنزيل (رمز ", "Download failed (code ");
-        put("err_file_too_large", "حجم الملف أكبر من الحد المسموح", "File size exceeds the allowed limit");
-        put("err_cannot_connect", "تعذر الاتصال بالرابط", "Could not connect to the link");
-        put("toast_read_failed", "تعذرت قراءة الملف", "Could not read the file");
+        put("toast_downloading", "جارٍ التنزيل…", "Downloading…");
+        put("err_download_failed_prefix", "فشل التنزيل (الرمز ", "Download failed (code ");
+        put("err_file_too_large", "حجم الملف يتجاوز الحد المسموح", "File size exceeds the allowed limit");
+        put("err_cannot_connect", "تعذّر الاتصال بالرابط", "Could not connect to the link");
+        put("toast_read_failed", "تعذّرت قراءة الملف", "Could not read the file");
         put("toast_saved", "تم الحفظ", "Saved");
-        put("toast_save_failed", "تعذر حفظ الملف", "Could not save the file");
-        put("empty_no_files", "لا توجد ملفات بعد", "No files yet");
-        put("empty_need_setup", "يلزم تجهيز البيئة أولاً", "The environment must be set up first");
-        put("empty_hint_ready", "أضف ملفاً جديداً أو استورد ملفاً من جهازك للبدء.",
-                "Add a new file or import one from your device to get started.");
-        put("empty_hint_not_ready", "اضغط على «تجهيز» في الأعلى لإكمال التحميل قبل إضافة أو تشغيل أي ملف.",
+        put("toast_save_failed", "تعذّر حفظ الملف", "Could not save the file");
+        put("empty_no_files", "لا توجد سكربتات بعد", "No scripts yet");
+        put("empty_need_setup", "جهّز البيئة أولاً", "The environment must be set up first");
+        put("empty_hint_ready", "اضغط على + لإضافة سكربت جديد أو استيراده من جهازك.",
+                "Tap + to add a new script or import one from your device.");
+        put("empty_hint_not_ready", "اضغط «تجهيز» في الأعلى لإكمال تنزيل البيئة قبل إضافة أي سكربت أو تشغيله.",
                 "Tap “Setup” above to finish downloading before adding or running any file.");
 
         // ───────── Ui ─────────
@@ -132,29 +132,29 @@ final class L10n {
         put("hint_unsupported_file", "نوع الملف غير مدعوم.", "Unsupported file type.");
         put("header_update_env", "تحديث البيئة", "Updating Environment");
         put("header_setup_env", "تجهيز البيئة", "Setting Up Environment");
-        put("hint_type_enter", "اكتب ثم Enter", "Type then press Enter");
+        put("hint_type_enter", "اكتب هنا ثم اضغط Enter", "Type here, then press Enter");
         put("out_env_ready_dot", "البيئة جاهزة.", "Environment is ready.");
         put("btn_update_again", "تحديث مجدداً", "Update Again");
         put("btn_rescan", "إعادة الفحص", "Rescan");
-        put("hint_download_install_failed", "تعذر إتمام التحميل أو التثبيت. تحقق من الشبكة وأعد المحاولة.",
+        put("hint_download_install_failed", "تعذّر إكمال التنزيل أو التثبيت. تحقق من الاتصال بالشبكة وأعد المحاولة.",
                 "Could not finish downloading or installing. Check your network and try again.");
         put("status_running", "يعمل", "Running");
-        put("warn_interactive_not_supported", "الوضع التفاعلي الكامل غير مدعوم هنا، يتم التشغيل بالوضع المباشر",
+        put("warn_interactive_not_supported", "الوضع التفاعلي الكامل غير مدعوم على هذا الجهاز، سيعمل السكربت بالوضع المباشر",
                 "Full interactive mode isn't supported here; running in direct mode instead");
         put("info_restart_script_prefix", "إعادة تشغيل السكربت بعد التثبيت (", "Restarting script after install (");
-        put("ok_missing_tools_installed", "ثُبّتت الأدوات الناقصة وستكون جاهزة في التشغيل القادم",
+        put("ok_missing_tools_installed", "تم تثبيت الأدوات الناقصة، وستكون جاهزة في التشغيل القادم",
                 "Missing tools were installed and will be ready on the next run");
-        put("warn_run_failed", "تعذر إكمال التشغيل.", "Could not finish running.");
-        put("status_stopped", "متوقف", "Stopped");
+        put("warn_run_failed", "تعذّر إكمال التشغيل.", "Could not finish running.");
+        put("status_stopped", "أُوقف", "Stopped");
         put("status_completed", "اكتمل", "Completed");
         put("status_failed_code_prefix", "فشل (", "Failed (");
-        put("out_no_output", "تم التنفيذ بدون مخرجات.", "Executed with no output.");
-        put("err_permission_denied_path", "تم رفض الوصول للمسار. تحقق من إذن الملفات في الشاشة الرئيسية.",
+        put("out_no_output", "انتهى التنفيذ دون أي مخرجات.", "Finished with no output.");
+        put("err_permission_denied_path", "رُفض الوصول إلى المسار. تأكد من منح إذن الملفات في الشاشة الرئيسية.",
                 "Access to the path was denied. Check file permission on the main screen.");
-        put("err_code_error", "يوجد خطأ في الكود (راجع رقم السطر في المخرجات أعلاه).",
+        put("err_code_error", "في الكود خطأ، راجع رقم السطر في المخرجات أعلاه.",
                 "There is an error in the code (check the line number in the output above).");
-        put("err_syntax_error", "يوجد خطأ في صياغة الكود.", "There is a syntax error in the code.");
-        put("err_execution_stopped", "توقف التنفيذ قبل الاكتمال.", "Execution stopped before completion.");
+        put("err_syntax_error", "في الكود خطأ في الصياغة.", "There is a syntax error in the code.");
+        put("err_execution_stopped", "توقف التنفيذ قبل أن يكتمل.", "Execution stopped before completion.");
         put("toast_copied", "تم النسخ", "Copied");
 
         // ───────── CompatShim ─────────
@@ -261,13 +261,13 @@ final class L10n {
         // ───────── تحديث التطبيق (UpdateChecker) ─────────
         put("btn_app_update", "تحديث التطبيق", "App Update");
         put("toast_checking_update", "جارٍ التحقق من التحديثات...", "Checking for updates…");
-        put("toast_up_to_date", "أنت تستخدم أحدث إصدار", "You're using the latest version");
-        put("update_dialog_title", "يتوفر تحديث جديد", "An update is available");
+        put("toast_up_to_date", "تطبيقك محدَّث إلى آخر إصدار", "You're using the latest version");
+        put("update_dialog_title", "يتوفر إصدار جديد", "An update is available");
         put("update_dialog_install", "تثبيت", "Install");
         put("toast_update_check_failed_prefix", "تعذر التحقق من التحديث: ", "Could not check for updates: ");
-        put("toast_allow_unknown_sources", "فعّل خيار \"السماح بتثبيت التطبيقات\" لهذا المصدر ثم أعد المحاولة",
+        put("toast_allow_unknown_sources", "فعّل خيار «السماح بتثبيت التطبيقات» لهذا التطبيق ثم أعد المحاولة",
                 "Enable \"Allow app installs\" for this source, then try again");
-        put("toast_install_open_failed", "تعذر فتح نافذة التثبيت", "Could not open the install screen");
+        put("toast_install_open_failed", "تعذّر فتح شاشة التثبيت", "Could not open the install screen");
 
         // ───────── الجلسات (السكربتات العاملة) ─────────
         put("sessions_title", "السكربتات العاملة", "Running scripts");
@@ -277,15 +277,15 @@ final class L10n {
         put("sess_dismiss", "إزالة", "Dismiss");
         put("running_badge_prefix", "● يعمل ×", "● Running ×");
         put("dup_title", "السكربت يعمل بالفعل", "Script is already running");
-        put("dup_msg_a", "توجد نسخة أخرى من «", "Another copy of \"");
-        put("dup_msg_b", "» تعمل الآن (العدد: ", "\" is already running (count: ");
-        put("dup_msg_c", ").\nماذا تريد أن تفعل؟", ").\nWhat would you like to do?");
+        put("dup_msg_a", "هناك نسخة أخرى من «", "Another copy of \"");
+        put("dup_msg_b", "» تعمل الآن (عددها: ", "\" is already running (count: ");
+        put("dup_msg_c", ").\nما الذي تريد فعله؟", ").\nWhat would you like to do?");
         put("dup_open", "فتح الشغّالة", "Open running");
         put("dup_new", "تشغيل نسخة أخرى", "Run another copy");
-        put("toast_keeps_running", "السكربت يستمر بالعمل — ستجده في «السكربتات العاملة»", "Script keeps running — find it under \"Running scripts\"");
+        put("toast_keeps_running", "السكربت يواصل العمل في الخلفية — تجده ضمن «السكربتات العاملة»", "Script keeps running — find it under \"Running scripts\"");
         put("notif_title_prefix", "simpleTR — ", "simpleTR — ");
-        put("notif_title_suffix", " سكربت يعمل", " script(s) running");
-        put("notif_text", "اضغط للرجوع إلى التطبيق", "Tap to return to the app");
+        put("notif_title_suffix", " سكربت قيد التشغيل", " script(s) running");
+        put("notif_text", "اضغط للعودة إلى التطبيق", "Tap to return to the app");
 
         // ───────── التحديث المحسّن ─────────
         put("err_pkg_truncated", "حزمة مقطوعة: ", "Truncated package: ");
@@ -299,6 +299,6 @@ final class L10n {
         put("upd_verify_failed", "الملف المُنزَّل غير صالح", "The downloaded file is invalid");
         put("upd_not_same_app", "الملف المُنزَّل لتطبيق مختلف", "The downloaded file belongs to a different app");
         put("upd_cancelled", "أُلغي التنزيل", "Download cancelled");
-        put("upd_ready_installing", "اكتمل التنزيل — جارٍ فتح التثبيت", "Download complete — opening installer");
+        put("upd_ready_installing", "اكتمل التنزيل، جارٍ فتح شاشة التثبيت", "Download complete — opening installer");
     }
 }

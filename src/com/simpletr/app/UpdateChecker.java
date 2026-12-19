@@ -16,7 +16,6 @@ import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -140,7 +139,7 @@ final class UpdateChecker {
     private static void toast(final Activity a, final String msg, final boolean longer) {
         a.runOnUiThread(new Runnable() {
             @Override public void run() {
-                Toast.makeText(a, msg, longer ? Toast.LENGTH_LONG : Toast.LENGTH_SHORT).show();
+                Ui.toast(a, msg);
             }
         });
     }
@@ -248,9 +247,9 @@ final class UpdateChecker {
                         try { dlg.dismiss(); } catch (Exception ignored) {}
                         if (fErr != null) {
                             if (fApk != null) deleteQuiet(fApk);
-                            Toast.makeText(activity, fErr, Toast.LENGTH_LONG).show();
+                            Ui.toast(activity, fErr);
                         } else if (!activity.isFinishing()) {
-                            Toast.makeText(activity, L10n.t("upd_ready_installing"), Toast.LENGTH_SHORT).show();
+                            Ui.toast(activity, L10n.t("upd_ready_installing"));
                             requestInstall(activity, fApk);
                         }
                     }
@@ -368,7 +367,7 @@ final class UpdateChecker {
         if (activity == null || apkFile == null || !apkFile.exists()) return;
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
                 && !activity.getPackageManager().canRequestPackageInstalls()) {
-            Toast.makeText(activity, L10n.t("toast_allow_unknown_sources"), Toast.LENGTH_LONG).show();
+            Ui.toast(activity, L10n.t("toast_allow_unknown_sources"));
             try {
                 activity.startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
                         Uri.parse("package:" + activity.getPackageName())));
@@ -384,7 +383,7 @@ final class UpdateChecker {
         try {
             activity.startActivity(intent);
         } catch (Exception e) {
-            Toast.makeText(activity, L10n.t("toast_install_open_failed"), Toast.LENGTH_SHORT).show();
+            Ui.toast(activity, L10n.t("toast_install_open_failed"));
         }
     }
 }

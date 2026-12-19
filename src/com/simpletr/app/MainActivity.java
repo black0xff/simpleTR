@@ -25,7 +25,6 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
-import android.widget.Toast;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -103,7 +102,10 @@ public class MainActivity extends Activity implements View.OnClickListener, Dial
         header.setBackgroundColor(Ui.SURFACE);
         header.setPadding(Ui.dp(this, 16), Ui.dp(this, 14), Ui.dp(this, 16), Ui.dp(this, 14));
 
-        TextView appTitle = Ui.text(this, "simpleTR", 20f, Ui.TEXT, true);
+        android.text.SpannableString brand = new android.text.SpannableString("simpleTR");
+        brand.setSpan(new android.text.style.ForegroundColorSpan(Ui.GREEN), 6, 8, 0);
+        TextView appTitle = Ui.text(this, "simpleTR", 21f, Ui.TEXT, true);
+        appTitle.setText(brand);
         appTitle.setTextDirection(View.TEXT_DIRECTION_LTR);
         appTitle.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
         // ضغطة مطوّلة على اسم التطبيق: تحقق يدوي من تحديث التطبيق نفسه (من GitHub)
@@ -223,6 +225,7 @@ public class MainActivity extends Activity implements View.OnClickListener, Dial
 
         // القائمة — تُترك مساحة سفلية كافية حتى لا يغطيها زر الإضافة العائم
         ScrollView scroll = new ScrollView(this);
+        scroll.setVerticalScrollBarEnabled(false);
         LinearLayout content = new LinearLayout(this);
         content.setOrientation(LinearLayout.VERTICAL);
         content.setPadding(Ui.dp(this, 16), Ui.dp(this, 12), Ui.dp(this, 16), Ui.dp(this, 96));
@@ -581,23 +584,23 @@ public class MainActivity extends Activity implements View.OnClickListener, Dial
         pasteName = new EditText(this);
         pasteName.setHint(L10n.t("hint_filename"));
         pasteName.setSingleLine(true);
-        pasteName.setTypeface(Ui.FONT);
-        pasteName.setTextColor(Ui.TEXT);
-        pasteName.setHintTextColor(Ui.MUTED);
+        Ui.field(this, pasteName);
         pasteName.setTextDirection(View.TEXT_DIRECTION_LTR);
         box.addView(pasteName);
 
         pasteBody = new EditText(this);
         pasteBody.setHint(L10n.t("hint_content"));
-        pasteBody.setTypeface(Ui.FONT);
-        pasteBody.setTextSize(13f);
-        pasteBody.setTextColor(Ui.TEXT);
-        pasteBody.setHintTextColor(Ui.MUTED);
+        Ui.field(this, pasteBody);
+        pasteBody.setTypeface(Ui.MONO);
+        pasteBody.setTextSize(12f);
         pasteBody.setMinLines(7);
         pasteBody.setMaxLines(14);
         pasteBody.setGravity(Gravity.TOP);
         pasteBody.setTextDirection(View.TEXT_DIRECTION_LTR);
-        box.addView(pasteBody);
+        LinearLayout.LayoutParams pbp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+        pbp.topMargin = Ui.dp(this, 10);
+        box.addView(pasteBody, pbp);
 
         AlertDialog d = new AlertDialog.Builder(this, AlertDialog.THEME_DEVICE_DEFAULT_DARK)
                 .setTitle(L10n.t("new_file_dialog_title"))
@@ -619,9 +622,7 @@ public class MainActivity extends Activity implements View.OnClickListener, Dial
         urlLink = new EditText(this);
         urlLink.setHint(L10n.t("hint_script_url"));
         urlLink.setSingleLine(true);
-        urlLink.setTypeface(Ui.FONT);
-        urlLink.setTextColor(Ui.TEXT);
-        urlLink.setHintTextColor(Ui.MUTED);
+        Ui.field(this, urlLink);
         urlLink.setTextDirection(View.TEXT_DIRECTION_LTR);
         urlLink.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
         urlLink.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
@@ -630,9 +631,7 @@ public class MainActivity extends Activity implements View.OnClickListener, Dial
         urlName = new EditText(this);
         urlName.setHint(L10n.t("hint_filename_optional"));
         urlName.setSingleLine(true);
-        urlName.setTypeface(Ui.FONT);
-        urlName.setTextColor(Ui.TEXT);
-        urlName.setHintTextColor(Ui.MUTED);
+        Ui.field(this, urlName);
         urlName.setTextDirection(View.TEXT_DIRECTION_LTR);
         urlName.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
         LinearLayout.LayoutParams nlp = new LinearLayout.LayoutParams(
@@ -729,7 +728,7 @@ public class MainActivity extends Activity implements View.OnClickListener, Dial
     }
 
     private void toast(String s) {
-        Toast.makeText(this, s, Toast.LENGTH_SHORT).show();
+        Ui.toast(this, s);
     }
 
     // ───────────── استيراد الملفات ─────────────
@@ -1007,11 +1006,14 @@ public class MainActivity extends Activity implements View.OnClickListener, Dial
         cl.bottomMargin = Ui.dp(this, 12);
         card.setLayoutParams(cl);
 
-        // ترتيب رقمي فقط بدلاً من شارات إضافية
-        TextView orderBadge = Ui.text(this, String.valueOf(index), 13f, Ui.GREEN, true);
+        // شارة نوع الملف (SH / PY / C ...) بدل الرقم
+        String ex = Ui.ext(name).toUpperCase(java.util.Locale.ROOT);
+        if (ex.length() > 4) ex = ex.substring(0, 4);
+        TextView orderBadge = Ui.text(this, ex, ex.length() > 3 ? 10.5f : 12f, ok ? Ui.GREEN : Ui.MUTED, true);
         orderBadge.setGravity(Gravity.CENTER);
-        orderBadge.setBackground(Ui.cardBox(this, Ui.GREEN_SOFT, Ui.GREEN_DARK, Ui.R_SM));
-        card.addView(orderBadge, new LinearLayout.LayoutParams(Ui.dp(this, 38), Ui.dp(this, 38)));
+        orderBadge.setTypeface(Ui.MONO, android.graphics.Typeface.BOLD);
+        orderBadge.setBackground(Ui.rect(this, ok ? Ui.GREEN_SOFT : Ui.BG, Ui.R_SM));
+        card.addView(orderBadge, new LinearLayout.LayoutParams(Ui.dp(this, 42), Ui.dp(this, 42)));
 
         LinearLayout mid = new LinearLayout(this);
         mid.setOrientation(LinearLayout.VERTICAL);
@@ -1033,7 +1035,7 @@ public class MainActivity extends Activity implements View.OnClickListener, Dial
         }
         card.addView(mid, ml);
 
-        Button run = Ui.button(this, L10n.t("run"), ok ? Ui.GREEN : Ui.CARD, ok ? Ui.BG : Ui.MUTED, Ui.R_SM);
+        Button run = Ui.button(this, L10n.t("run"), ok ? Ui.GREEN : Ui.CARD, ok ? Ui.ON_GREEN : Ui.MUTED, Ui.R_PILL);
         run.setMinHeight(Ui.dp(this, 40));
         run.setMinimumHeight(Ui.dp(this, 40));
         run.setTag("run:" + f.getAbsolutePath());
@@ -1041,7 +1043,7 @@ public class MainActivity extends Activity implements View.OnClickListener, Dial
         card.addView(run, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, Ui.dp(this, 40)));
 
         // زر حذف مدمج كأيقونة فقط — يقلّل الازدحام البصري ويسهّل المسح السريع للقائمة
-        Button del = Ui.button(this, "\u2715", Ui.RED_SOFT, Ui.RED, Ui.R_SM);
+        Button del = Ui.button(this, "\u2715", Ui.CARD, Ui.MUTED, Ui.R_PILL);
         del.setTextSize(15f);
         del.setMinWidth(Ui.dp(this, 40));
         del.setMinimumWidth(Ui.dp(this, 40));
