@@ -722,6 +722,7 @@ public class MainActivity extends Activity implements View.OnClickListener, Dial
 
     private void showRtl(AlertDialog d) {
         d.show();
+        Ui.styleDialog(d);
         if (d.getWindow() != null) {
             d.getWindow().getDecorView().setLayoutDirection(L10n.AR ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
         }

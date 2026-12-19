@@ -136,7 +136,7 @@ final class ApkInstaller {
                     try (OutputStream fos = new FileOutputStream(out)) {
                         while (remaining > 0) {
                             int n = in.read(buf, 0, (int) Math.min(buf.length, remaining));
-                            if (n <= 0) throw new IOException("حزمة مقطوعة: " + apk.getName());
+                            if (n <= 0) throw new IOException(L10n.t("err_pkg_truncated") + apk.getName());
                             fos.write(buf, 0, n);
                             remaining -= n;
                         }
@@ -221,7 +221,7 @@ final class ApkInstaller {
         String name = first(info, "pkgname");
         String ver = first(info, "pkgver");
         if (name.isEmpty() || ver.isEmpty()) {
-            throw new IOException("بيانات الحزمة ناقصة: " + apk.getName());
+            throw new IOException(L10n.t("err_pkg_incomplete") + apk.getName());
         }
         StringBuilder sb = new StringBuilder();
         // معرّف فريد لكل حزمة (بصيغة C:Q1<base64 sha1>)؛ يُستعمل للتمييز فقط
@@ -360,10 +360,10 @@ final class ApkInstaller {
     }
 
     private static byte[] readBytes(InputStream in, long size) throws IOException {
-        if (size > 4 * 1024 * 1024) throw new IOException("ترويسة كبيرة جداً");
+        if (size > 4 * 1024 * 1024) throw new IOException(L10n.t("err_header_big"));
         byte[] d = new byte[(int) size];
         int r = readFully(in, d, d.length);
-        if (r < d.length) throw new IOException("حزمة مقطوعة");
+        if (r < d.length) throw new IOException(L10n.t("err_pkg_truncated_plain"));
         return d;
     }
 

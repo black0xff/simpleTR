@@ -24,22 +24,23 @@ final class Ui {
     static final Typeface FONT = Typeface.SANS_SERIF;
     static final Typeface MONO = Typeface.MONOSPACE;
 
-    // لوحة ألوان داكنة عصرية بلمسة أخضر-زمردي
-    static final int BG = 0xFF0B0F0E;
-    static final int SURFACE = 0xFF121816;
-    static final int CARD = 0xFF182420;
-    static final int CARD_BORDER = 0xFF263832;
-    static final int GREEN = 0xFF2FD98E;         // اللون الأساسي (أكثر حيوية)
-    static final int GREEN_DARK = 0xFF21A86E;
-    static final int GREEN_SOFT = 0xFF14271F;
-    static final int ON_GREEN = 0xFF04150C;      // نص فوق الأخضر
-    static final int TEXT = 0xFFEAF2EE;
-    static final int MUTED = 0xFF93ABA1;
-    static final int RED = 0xFFE05A5A;
-    static final int RED_SOFT = 0xFF2B1717;
-    static final int OK = 0xFF3DDC84;
-    static final int WARN = 0xFFE0B04C;
-    static final int KEY = 0xFF182420;
+    // لوحة ألوان كحلية ليلية (Dark Navy Night) بلمسة أزرق-بنفسجي هادئ
+    // ملاحظة: أسماء GREEN/GREEN_DARK/... بقيت كما هي للتوافق، لكنها الآن اللون المميّز الأزرق.
+    static final int BG = 0xFF090D1F;
+    static final int SURFACE = 0xFF0F1530;
+    static final int CARD = 0xFF151D40;
+    static final int CARD_BORDER = 0xFF252F5C;
+    static final int GREEN = 0xFF7C9CFF;         // اللون المميّز (أزرق ليلي مضيء)
+    static final int GREEN_DARK = 0xFF4A66D6;
+    static final int GREEN_SOFT = 0xFF141D45;
+    static final int ON_GREEN = 0xFF050A1E;      // نص فوق اللون المميّز
+    static final int TEXT = 0xFFE9EDFB;
+    static final int MUTED = 0xFF8D99C7;
+    static final int RED = 0xFFFF6B7D;
+    static final int RED_SOFT = 0xFF2B1426;
+    static final int OK = 0xFF4ADE9B;
+    static final int WARN = 0xFFFFC857;
+    static final int KEY = 0xFF151D40;
 
     // أنصاف أقطار موحّدة (أكبر = مظهر أحدث وأنعم)
     static final int R_SM = 12;
@@ -99,7 +100,7 @@ final class Ui {
         b.setMinHeight(dp(c, 42));
         b.setMinimumHeight(dp(c, 42));
         b.setPadding(dp(c, 16), 0, dp(c, 16), 0);
-        b.setBackground(new RippleDrawable(ColorStateList.valueOf(0x332FD98E), rect(c, bg, radiusDp), null));
+        b.setBackground(new RippleDrawable(ColorStateList.valueOf(0x337C9CFF), rect(c, bg, radiusDp), null));
         return b;
     }
 
@@ -113,7 +114,7 @@ final class Ui {
         b.setMinWidth(dp(c, 46));
         b.setMinimumWidth(dp(c, 46));
         b.setPadding(dp(c, 12), 0, dp(c, 12), 0);
-        b.setBackground(new RippleDrawable(ColorStateList.valueOf(0x332FD98E), cardBox(c, KEY, CARD_BORDER, R_SM), null));
+        b.setBackground(new RippleDrawable(ColorStateList.valueOf(0x337C9CFF), cardBox(c, KEY, CARD_BORDER, R_SM), null));
         b.setFocusable(false);
         b.setFocusableInTouchMode(false);
         return b;
@@ -135,9 +136,24 @@ final class Ui {
         b.setMinHeight(0);
         b.setMinimumHeight(0);
         b.setPadding(0, dp(c, 2), 0, 0);
-        b.setBackground(new RippleDrawable(ColorStateList.valueOf(0x4404150C), rect(c, GREEN, 28), null));
+        b.setBackground(new RippleDrawable(ColorStateList.valueOf(0x44050A1E), rect(c, GREEN, 28), null));
         elevate(c, b, 6);
         return b;
+    }
+
+    /** يلوّن نافذة حوار النظام بالطابع الكحلي: خلفية مستديرة وأزرار بلون التمييز. */
+    static void styleDialog(android.app.AlertDialog d) {
+        try {
+            if (d.getWindow() != null) {
+                d.getWindow().setBackgroundDrawable(cardBox(d.getContext(), CARD, CARD_BORDER, R_MD));
+            }
+            int[] btns = {android.app.AlertDialog.BUTTON_POSITIVE, android.app.AlertDialog.BUTTON_NEUTRAL,
+                    android.app.AlertDialog.BUTTON_NEGATIVE};
+            for (int b : btns) {
+                Button x = d.getButton(b);
+                if (x != null) x.setTextColor(b == android.app.AlertDialog.BUTTON_NEGATIVE ? MUTED : GREEN);
+            }
+        } catch (Throwable ignored) {}
     }
 
     /** هل الشاشة كبيرة بما يكفي (جهاز لوحي) لتستفيد من تحديد عرض المحتوى؟ */

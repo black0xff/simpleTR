@@ -286,5 +286,19 @@ final class L10n {
         put("notif_title_prefix", "simpleTR — ", "simpleTR — ");
         put("notif_title_suffix", " سكربت يعمل", " script(s) running");
         put("notif_text", "اضغط للرجوع إلى التطبيق", "Tap to return to the app");
+
+        // ───────── التحديث المحسّن ─────────
+        put("err_pkg_truncated", "حزمة مقطوعة: ", "Truncated package: ");
+        put("err_pkg_incomplete", "بيانات الحزمة ناقصة: ", "Package data incomplete: ");
+        put("err_header_big", "ترويسة كبيرة جداً", "Header too large");
+        put("err_pkg_truncated_plain", "حزمة مقطوعة", "Truncated package");
+        put("upd_ver_current", "الإصدار الحالي: ", "Current version: ");
+        put("upd_ver_new", "الإصدار الجديد: ", "New version: ");
+        put("upd_now", "تحديث الآن", "Update now");
+        put("upd_downloading", "جارٍ تنزيل التحديث", "Downloading update");
+        put("upd_verify_failed", "الملف المُنزَّل غير صالح", "The downloaded file is invalid");
+        put("upd_not_same_app", "الملف المُنزَّل لتطبيق مختلف", "The downloaded file belongs to a different app");
+        put("upd_cancelled", "أُلغي التنزيل", "Download cancelled");
+        put("upd_ready_installing", "اكتمل التنزيل — جارٍ فتح التثبيت", "Download complete — opening installer");
     }
 }
